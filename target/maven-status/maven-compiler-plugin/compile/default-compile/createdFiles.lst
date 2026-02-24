@@ -1,0 +1,5 @@
+sn/isi/l3gl/core/model/Task.class
+sn/isi/l3gl/core/config/TaskCoreAutoConfiguration.class
+sn/isi/l3gl/core/service/TaskService.class
+sn/isi/l3gl/core/model/TaskStatus.class
+sn/isi/l3gl/core/repository/TaskRepository.class
