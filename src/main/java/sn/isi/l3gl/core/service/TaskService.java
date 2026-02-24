@@ -2,6 +2,7 @@ package sn.isi.l3gl.core.service;
 
 import org.springframework.stereotype.Service;
 import sn.isi.l3gl.core.model.Task;
+import sn.isi.l3gl.core.model.TaskStatus;
 import sn.isi.l3gl.core.repository.TaskRepository;
 
 import java.util.List;
@@ -21,5 +22,12 @@ public class TaskService {
 
     public List<Task> listTasks() {
         return taskRepository.findAll();
+    }
+
+    public Task updateStatus(Long id, TaskStatus status) {
+        Task task = taskRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
+        task.setStatus(status);
+        return taskRepository.save(task);
     }
 }
